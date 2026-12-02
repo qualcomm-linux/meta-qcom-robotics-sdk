@@ -7,14 +7,20 @@ SECTION = "devel"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://../LICENSE;md5=86fcc2294062130b497ba0ffff9f82fc"
 
-PV = "0.2.0"
+PV = "0.1.7"
+PV:qcom-robotics-autonomy-distro = "0.2.0"
+
 
 DEPENDS  = "glog gflags"
 DEPENDS += "gstreamer1.0-plugins-base"
 
-SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=dev/robot-iq10"
+QRB_VIDEO_BRANCH = "stable/0.1.7"
+QRB_VIDEO_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
-SRCREV = "b12df71c6235f2e316d7d405b5e19cdd98e5d3ea"
+SRCREV = "bc8382c11a0022a385a41518ea1a431415b78f7d"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=${QRB_VIDEO_BRANCH}"
 S = "${UNPACKDIR}/${BP}/qrb_video_v4l2_lib"
 
 EXTRA_OECMAKE:append = " -DBUILD_TESTING=OFF"

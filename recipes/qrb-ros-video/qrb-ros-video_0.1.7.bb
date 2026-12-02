@@ -63,11 +63,18 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS} ${ROS_TEST_DEP
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=dev/robot-iq10 \
+QRB_VIDEO_BRANCH = "stable/0.1.7"
+QRB_VIDEO_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
+
+SRCREV = "bc8382c11a0022a385a41518ea1a431415b78f7d"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=${QRB_VIDEO_BRANCH} \
            "
-SRCREV = "b12df71c6235f2e316d7d405b5e19cdd98e5d3ea"
 S = "${UNPACKDIR}/${BP}/qrb_ros_video"
-PV = "0.2.0"
+
+PV = "0.1.7"
+PV:qcom-robotics-autonomy-distro = "0.2.0"
 
 ROS_BUILD_TYPE = "ament_cmake"
 

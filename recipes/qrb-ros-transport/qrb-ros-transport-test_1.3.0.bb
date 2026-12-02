@@ -68,6 +68,11 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS} ${ROS_TEST_DEP
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_transport.git;protocol=https;branch=dev/robot-iq10"
-SRCREV = "${AUTOREV}"
+QRB_TRANSPORT_BRANCH = "stable/1.3.0"
+QRB_TRANSPORT_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
+
+SRCREV = "72642db004e4cf58208c72733dd8da6d74339d58"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_transport.git;protocol=https;branch=${QRB_TRANSPORT_BRANCH}"
 S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_transport_test"

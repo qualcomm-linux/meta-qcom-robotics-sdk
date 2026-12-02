@@ -5,8 +5,13 @@ inherit pkgconfig cmake
 LICENSE  = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/${LICENSE};md5=550794465ba0ec5312d6919e203a55f9"
 
-SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_camera.git;protocol=https;branch=dev/robot-iq10;subpath=qrb_ros_camera"
-SRCREV = "${AUTOREV}"
+QRB_CAMERA_BRANCH = "stable/2.0.2"
+QRB_CAMERA_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
+
+SRCREV = "5f88780ea9ef7c5df3d1c08899bdb89fbecbfab8"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_camera.git;protocol=https;branch=${QRB_CAMERA_BRANCH};subpath=qrb_ros_camera"
 S = "${UNPACKDIR}/qrb_ros_camera"
 
 # Dependencies. No camera backend: the backends are plugins of qrb-camera, found at run time

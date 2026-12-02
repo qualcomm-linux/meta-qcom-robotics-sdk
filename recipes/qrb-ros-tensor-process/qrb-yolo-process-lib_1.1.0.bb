@@ -6,8 +6,13 @@ ROS_BUILD_TYPE = "ament_cmake"
 inherit ros_${ROS_BUILD_TYPE}
 inherit robotics-package
 
-SRC_URI  = "git://github.com/qualcomm-qrb-ros/qrb_ros_tensor_process.git;protocol=https;branch=dev/robot-iq10"
-SRCREV   = "${AUTOREV}"
+QRB_TENSOR_PROCESS_BRANCH = "stable/1.1.0"
+QRB_TENSOR_PROCESS_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
+
+SRCREV   = "6e5d64cda46e38a0b9536c1fe059b29ed97bd8b1"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI  = "git://github.com/qualcomm-qrb-ros/qrb_ros_tensor_process.git;protocol=https;branch=${QRB_TENSOR_PROCESS_BRANCH}"
 S = "${UNPACKDIR}/${BPN}-${PV}/cv_tensor_process/yolo_v8_process/qrb_yolo_process_lib"
 
 DESCRIPTION = "QRB ROS Yolo process library"

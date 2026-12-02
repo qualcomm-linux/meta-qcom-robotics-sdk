@@ -14,8 +14,10 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 inherit packagegroup
 inherit rdepends-collector
 
+ROBOTICS_SDK_CORE = ""
+
 # Robotics SDK core components shared across platforms.
-ROBOTICS_SDK_CORE = " \
+ROBOTICS_SDK_CORE:qcom-robotics-autonomy-distro = " \
     plugin-discovery \
 "
 
@@ -68,11 +70,14 @@ EXTERNAL_OPENSOURCE = " \
     rplidar-ros2 \
     orbbec-camera \
     xsens-mti-ros2-driver \
-    livox-ros-driver2 \
-    ranger-ros2 \
     cartographer \
     cartographer-ros \
     nav2-bringup \
+"
+
+EXTERNAL_OPENSOURCE:qcom-robotics-autonomy-distro = " \
+    livox-ros-driver2 \
+    ranger-ros2 \
     librealsense2 \
     realsense2-camera-msgs \
     realsense2-camera \

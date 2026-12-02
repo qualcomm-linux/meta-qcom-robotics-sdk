@@ -32,11 +32,15 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_robot_base.git;protocol=https;branch=dev/robot-iq10 \
+QRB_ROBOT_BASE_BRANCH = "main"
+QRB_ROBOT_BASE_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
+
+SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_robot_base.git;protocol=https;branch=${QRB_ROBOT_BASE_BRANCH} \
 "
 S = "${UNPACKDIR}/${BP}/qrb_robot_base_manager"
 
-SRCREV = "${AUTOREV}"
+SRCREV = "3b71c18c5a64d6b1e147501e1d7677f4ae62baa3"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
 
 # define the build type : ament_cmake, ament_python, cmake etc...
 ROS_BUILD_TYPE = "ament_cmake"
