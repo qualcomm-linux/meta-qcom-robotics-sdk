@@ -1,0 +1,73 @@
+From a1b2c3d4e5f60718293a4b5c6d7e8f9001122334 Mon Sep 17 00:00:00 2001
+From: Teng Fan <tengf@qti.qualcomm.com>
+Date: Wed, 3 Dec 2026 12:00:00 +0800
+Subject: [PATCH] qrb_video_v4l2_lib: find glog via CMake config and export it
+
+glog 0.7.1 (meta-oe) installs only its CMake package configuration (the
+glog::glog imported target) and ships no pkg-config file, so
+pkg_check_modules(glog REQUIRED libglog) aborts do_configure with
+"Package 'libglog' not found".
+
+Use find_package(glog) and link the glog::glog target. The target is
+required (not a plain -lglog): glog 0.7 only defines GLOG_EXPORT when the
+consumer inherits the target's GLOG_USE_GLOG_EXPORT interface, otherwise
+glog/logging.h fails to compile.
+
+glog is a public dependency of this library - include/utils/Log.hpp
+includes <glog/logging.h> - so glog::glog ends up in the exported link
+interface. Export the targets through a generated package config that
+first find_dependency(glog); without it every downstream consumer (e.g.
+qrb_ros_video) fails find_package(qrb_video_v4l2_lib) with
+"target glog::glog not found". glog is already in the consumer sysroot
+via the recursive DEPENDS closure, so the re-find resolves.
+
+Upstream-Status: Pending
+
+Signed-off-by: Teng Fan <tengf@qti.qualcomm.com>
+---
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1212966..02bdac7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -8,7 +8,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+ include_directories(include include/utils include/v4l2)
+ 
+ find_package(PkgConfig REQUIRED)
+-pkg_check_modules(glog REQUIRED libglog)
++find_package(glog REQUIRED)
+ 
+ set(INCLUDE_DIRS ${glog_INCLUDE_DIRS})
+ 
+@@ -29,9 +29,9 @@ file(GLOB SOURCES src/utils/*.cpp src/*.cpp src/v4l2/*.cpp)
+ add_library(v4l2codecs SHARED ${SOURCES})
+ set_target_properties(v4l2codecs PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION 1)
+ target_compile_definitions(v4l2codecs PRIVATE -D__USE_FILE_OFFSET64)
+-target_link_libraries(v4l2codecs ${glog_LIBRARIES})
++target_link_libraries(v4l2codecs glog::glog)
+ 
+-install(TARGETS v4l2codecs EXPORT ${PROJECT_NAME}Config
++install(TARGETS v4l2codecs EXPORT ${PROJECT_NAME}Targets
+   DESTINATION ${CMAKE_INSTALL_LIBDIR} 
+   INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/qrb_video)
+ 
+@@ -39,5 +39,17 @@ set(HEADERS_INSTALL include/)
+ install(DIRECTORY ${HEADERS_INSTALL}
+   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/qrb_video)
+ 
+-install(EXPORT ${PROJECT_NAME}Config
++install(EXPORT ${PROJECT_NAME}Targets
++  FILE ${PROJECT_NAME}Targets.cmake
++  DESTINATION share/${PROJECT_NAME}/cmake)
++
++# glog is a public dependency (exposed via include/utils/Log.hpp), so the
++# package config must re-find it to make the glog::glog target available to
++# downstream consumers of this library.
++file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
++"include(CMakeFindDependencyMacro)
++find_dependency(glog)
++include(\"\${CMAKE_CURRENT_LIST_DIR}/${PROJECT_NAME}Targets.cmake\")
++")
++install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake"
+   DESTINATION share/${PROJECT_NAME}/cmake)
+-- 
+2.34.1

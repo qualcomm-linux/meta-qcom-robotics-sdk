@@ -20,7 +20,8 @@ QRB_VIDEO_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 SRCREV = "bc8382c11a0022a385a41518ea1a431415b78f7d"
 SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
 
-SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=${QRB_VIDEO_BRANCH}"
+SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=${QRB_VIDEO_BRANCH} \
+           file://0001-qrb-video-v4l2-lib-find-glog-via-cmake-config.patch"
 S = "${UNPACKDIR}/${BP}/qrb_video_v4l2_lib"
 
 EXTRA_OECMAKE:append = " -DBUILD_TESTING=OFF"
