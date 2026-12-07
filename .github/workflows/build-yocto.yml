@@ -105,6 +105,7 @@ jobs:
           - iq-9075-evk
           - ventuno-q
           - nord-rrd
+          - nord-rrd-open-fw
         distro:
           - name: qcom-robotics-distro
             yamlfile: 'ci/qcom-robotics-distro.yml'
@@ -138,6 +139,12 @@ jobs:
           - machine: nord-rrd
             kernel:
                 type: rt-6.18-distro-kvm
+          - machine: nord-rrd-open-fw
+            kernel:
+                type: 6.18
+          - machine: nord-rrd-open-fw
+            kernel:
+                type: rt-6.18-distro-kvm
           - machine: iq-8275-evk
             kernel:
                 type: qcom-next
@@ -147,6 +154,32 @@ jobs:
           - machine: ventuno-q
             kernel:
                 type: qcom-next
+        include:
+          - machine: nord-rrd-open-fw
+            distro:
+              name: qcom-robotics-distro
+              yamlfile: 'ci/qcom-robotics-distro.yml'
+            target:
+              type: '_base'
+              name: qcom-robotics-image
+              yamlfile: 'ci/qcom-robotics-image.yml'
+            kernel:
+              type: 7.3-es
+              dirname: "_linux-qcom-7.3-es"
+              yamlfile: ":ci/linux-qcom-7.3-es.yml"
+
+          - machine: nord-rrd-open-fw
+            distro:
+              name: qcom-robotics-distro
+              yamlfile: 'ci/qcom-robotics-distro.yml'
+            target:
+              type: '_full'
+              name: qcom-robotics-proprietary-image
+              yamlfile: 'ci/qcom-robotics-proprietary-image.yml'
+            kernel:
+              type: 7.3-es
+              dirname: "_linux-qcom-7.3-es"
+              yamlfile: ":ci/linux-qcom-7.3-es.yml"
 
     name: ${{ matrix.machine }}/${{ matrix.distro.name }}${{ matrix.target.type }}${{ matrix.kernel.dirname }}
     steps:
