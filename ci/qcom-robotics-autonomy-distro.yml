@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/siemens/kas/master/kas/schema-kas.json
 
-# Robotics image on top of the automotive stack (meta-qcom-auto/ci/
+# Robotics image on top of the automotive stack (meta-qcom-autonomy/ci/
 # qcom-auto-distro.yml + qcom-auto-internal.yml) instead of meta-qcom-distro.
 # Colon-append to an auto machine pointer file, e.g.:
 #   kas build meta-qcom-robotics-sdk/ci/gen5-ride-sx.yml:meta-qcom-robotics-sdk/ci/qcom-robotics-distro-iq10.yml
@@ -11,10 +11,6 @@ header:
 local_conf_header:
   assimp-preference: |
     PREFERRED_VERSION_assimp = "5.4.0"
-    BBFILES_DYNAMIC += " \
-    qti-automotive:${LAYERDIR}/dynamic-layers/qti-automotive/*/*/*.bb \
-    qti-automotive:${LAYERDIR}/dynamic-layers/qti-automotive/*/*/*.bbappend \
-    "
     PREFERRED_VERSION_realsense2-camera = "4.58.4-1"
     PREFERRED_VERSION_librealsense2 = "2.58.4"
 

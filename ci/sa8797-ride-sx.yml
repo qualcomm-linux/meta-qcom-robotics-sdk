@@ -4,11 +4,11 @@
 header:
   version: 14
   includes:
-  - repo: meta-qcom-auto
+  - repo: meta-qcom-autonomy
     file: ci/sa8797-ride-sx.yml
 
 repos:
-  # Explicit path: otherwise the url-less meta-qcom-auto entry in
-  # meta-qcom-auto/ci/base.yml would resolve to this (robotics) repo.
-  meta-qcom-auto:
-    path: meta-qcom-auto
+  # Explicit path: otherwise the url-less meta-qcom-autonomy entry in
+  # meta-qcom-autonomy/ci/base.yml would resolve to this (robotics) repo.
+  meta-qcom-autonomy:
+    path: meta-qcom-autonomy
