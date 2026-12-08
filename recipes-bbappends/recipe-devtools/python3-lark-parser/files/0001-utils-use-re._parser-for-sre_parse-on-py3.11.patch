@@ -1,0 +1,30 @@
+Subject: [PATCH] utils: import sre_parse/sre_constants via re._parser on py3.11+
+
+Python 3.11 moved the private sre_parse/sre_constants modules under re
+(re._parser/re._constants); Python 3.15 removed the old top-level names,
+so lark 0.7.0's unconditional "import sre_parse" raises ModuleNotFoundError
+on Python 3.15 and breaks every ROS 2 rosidl generator. Prefer the re._parser
+aliases when present and fall back to the old names on Python < 3.11.
+
+Upstream-Status: Inappropriate [lark 0.7.0 pinned by meta-ros is ancient; fixed in lark >= 1.1]
+Signed-off-by: Teng Fan <tengf@qti.qualcomm.com>
+---
+--- a/lark/utils.py
++++ b/lark/utils.py
+@@ -121,8 +121,14 @@
+         return -1
+ 
+ 
+-import sre_parse
+-import sre_constants
++try:
++    # Python 3.11 moved these private modules under re (re._parser/
++    # re._constants); Python 3.15 removed the old top-level names.
++    import re._parser as sre_parse
++    import re._constants as sre_constants
++except ImportError:  # Python < 3.11
++    import sre_parse
++    import sre_constants
+ def get_regexp_width(regexp):
+     try:
+         return sre_parse.parse(regexp).getwidth()
