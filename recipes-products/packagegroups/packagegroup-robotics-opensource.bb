@@ -14,6 +14,13 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 inherit packagegroup
 inherit rdepends-collector
 
+ROBOTICS_SDK_CORE = ""
+
+# Robotics SDK core components shared across platforms.
+ROBOTICS_SDK_CORE:qcom-robotics-autonomy-distro = " \
+    plugin-discovery \
+"
+
 # If it is robotics feature, Please place all of them under this variable.
 # About qualcomm-qrb-ros information, Please refer to https://github.com/qualcomm-qrb-ros.
 QUALCOMM_QRB_ROS = " \
@@ -68,6 +75,14 @@ EXTERNAL_OPENSOURCE = " \
     nav2-bringup \
 "
 
+EXTERNAL_OPENSOURCE:qcom-robotics-autonomy-distro = " \
+    livox-ros-driver2 \
+    ranger-ros2 \
+    librealsense2 \
+    realsense2-camera-msgs \
+    realsense2-camera \
+"
+
 ROS_GST_BRIDGE = " \
     ros-gst-bridge-audio-msgs \
     ros-gst-bridge-msgs \
@@ -82,6 +97,7 @@ ROBOTICS_REQUIRED_TOOLS = " \
 "
 
 RDEPENDS:${PN} = "           \
+    ${ROBOTICS_SDK_CORE}     \
     ${QUALCOMM_QRB_ROS}      \
     ${QRB_ROS_SAMPLE}        \
     ${EXTERNAL_OPENSOURCE}   \

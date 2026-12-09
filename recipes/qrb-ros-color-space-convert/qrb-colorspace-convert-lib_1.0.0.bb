@@ -7,7 +7,7 @@ ROS_BUILD_TYPE = "ament_cmake"
 inherit ros_${ROS_BUILD_TYPE}
 inherit robotics-package
 
-DESCRIPTION = "The library to convert color space base on opengles"
+DESCRIPTION = "The library to convert color space based on OpenGL ES"
 AUTHOR = "Vito Wang <wantao@qti.qualcomm.com>"
 ROS_AUTHOR = "Vito Wang"
 SECTION = "devel"
@@ -18,7 +18,8 @@ ROS_CN = "qrb_colorspace_convert_lib"
 ROS_BPN = "qrb_colorspace_convert_lib"
 
 ROS_BUILD_DEPENDS = " \
-    qcom-adreno \
+    virtual/egl \
+    virtual/libgles2 \
 "
 
 ROS_BUILDTOOL_DEPENDS = " \
@@ -29,21 +30,21 @@ ROS_EXPORT_DEPENDS = ""
 
 ROS_BUILDTOOL_EXPORT_DEPENDS = ""
 
-ROS_EXEC_DEPENDS = " \
-    qcom-adreno \
-"
+ROS_EXEC_DEPENDS = ""
+
+PACKAGECONFIG ??= "${@bb.utils.contains('DISTRO_FEATURES', 'glvnd', 'qcom-adreno-direct', '', d)}"
+PACKAGECONFIG[qcom-adreno-direct] = "-DQRB_EGL_LIBRARY=${STAGING_LIBDIR}/libEGL_adreno.so.1 -DQRB_GLESV2_LIBRARY=${STAGING_LIBDIR}/libGLESv2_adreno.so.2,,qcom-adreno,qcom-adreno"
 
 DEPENDS = "${ROS_BUILD_DEPENDS} ${ROS_BUILDTOOL_DEPENDS}"
 DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_color_space_convert.git;protocol=https;branch=stable/1.0.0-opengles"
-SRCREV = "e8af86baa9e55f0c196164bd5f0a574e134a0965"
-S = "${UNPACKDIR}/${PN}-${PV}/qrb_colorspace_convert_lib"
+QRB_COLORSPACE_BRANCH = "stable/1.0.0-opengles"
+QRB_COLORSPACE_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
-do_configure:prepend() {
-    # Replace GLESv2 with Adreno version in CMakeLists.txt
-    sed -i 's|GLESv2|${STAGING_LIBDIR}/libGLESv2_adreno.so.2|g' ${S}/CMakeLists.txt
-    sed -i 's|EGL|${STAGING_LIBDIR}/libEGL_adreno.so.1|g' ${S}/CMakeLists.txt
-}
+SRCREV = "e8af86baa9e55f0c196164bd5f0a574e134a0965"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_color_space_convert.git;protocol=https;branch=${QRB_COLORSPACE_BRANCH}"
+S = "${UNPACKDIR}/${PN}-${PV}/qrb_colorspace_convert_lib"

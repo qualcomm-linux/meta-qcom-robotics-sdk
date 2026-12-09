@@ -21,6 +21,7 @@ ROS_BUILD_DEPENDS = " \
     rclcpp \
     rclcpp-components \
     sensor-msgs \
+    std-msgs \
     qrb-colorspace-convert-lib \
     qrb-ros-transport-image-type \
 "
@@ -36,7 +37,10 @@ ROS_BUILDTOOL_EXPORT_DEPENDS = ""
 
 ROS_EXEC_DEPENDS = " \
     rclcpp \
+    rclcpp-components \
+    ros2launch \
     sensor-msgs \
+    std-msgs \
     qrb-colorspace-convert-lib \
     qrb-ros-transport-image-type \
 "
@@ -46,7 +50,11 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_color_space_convert.git;protocol=https;branch=stable/1.0.0-opengles"
-SRCREV = "e8af86baa9e55f0c196164bd5f0a574e134a0965"
-S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_colorspace_convert"
+QRB_COLORSPACE_BRANCH = "stable/1.0.0-opengles"
+QRB_COLORSPACE_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
+SRCREV = "e8af86baa9e55f0c196164bd5f0a574e134a0965"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_color_space_convert.git;protocol=https;branch=${QRB_COLORSPACE_BRANCH}"
+S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_colorspace_convert"

@@ -15,19 +15,16 @@
 # adding nord-rrd-auto to the build matrix.
 header:
   version: 14
-# repos:
-#   meta-qcom:
-#     url: https://github.com/qualcomm-linux/meta-qcom
-#     branch: wrynose
-#     commit: a6c92fad47164e6f051ab5d90567bc92afa661ae
-#   meta-qcom-autonomy-distro:
-#     url: https://github.com/qualcomm-linux/meta-qcom-autonomy-distro
-#     branch: main
-#     commit: 621d7918b8a975738e9e1b4ee5cd5b154034d847
-#   meta-qcom-autonomy:
-#     url: https://github.com/qualcomm-linux/meta-qcom-autonomy
-#     branch: main
-#     commit: 8afe4ecbe72baebe0b7009931aff64ec70e234cd
+repos:
+  meta-qcom:
+    url: https://github.com/qualcomm-linux/meta-qcom
+    branch: wrynose
+  meta-qcom-autonomy-distro:
+    url: https://github.com/qualcomm-linux/meta-qcom-autonomy-distro
+    branch: wip/vissu-kumar/init
+  meta-qcom-autonomy:
+    url: https://github.com/qualcomm-linux/meta-qcom-autonomy
+    branch: wip/vissu-kumar/init
 local_conf_header:
   os-release: 'META_QCOM_AUTONOMY_BUILD_ID = ""
 

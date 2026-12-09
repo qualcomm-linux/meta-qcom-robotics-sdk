@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/siemens/kas/master/kas/schema-kas.json
+
+# kas build meta-qcom-robotics-sdk/ci/sa8797-ride-sx.yml:meta-qcom-robotics-sdk/ci/qcom-robotics-distro-iq10.yml
+header:
+  version: 14
+  includes:
+  - repo: meta-qcom-autonomy
+    file: ci/sa8797-ride-sx.yml
+
+repos:
+  # Explicit path: otherwise the url-less meta-qcom-autonomy entry in
+  # meta-qcom-autonomy/ci/base.yml would resolve to this (robotics) repo.
+  meta-qcom-autonomy:
+    path: meta-qcom-autonomy

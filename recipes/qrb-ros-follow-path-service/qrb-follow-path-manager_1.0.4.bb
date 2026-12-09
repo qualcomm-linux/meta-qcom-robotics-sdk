@@ -41,8 +41,13 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS} ${NON_ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_follow_path_service.git;protocol=https;branch=stable/1.0.4"
+QRB_FOLLOW_PATH_BRANCH = "stable/1.0.4"
+QRB_FOLLOW_PATH_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
+
 SRCREV = "f62e9f9a18a330240a4e2e5c9776f75861c9473b"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_follow_path_service.git;protocol=https;branch=${QRB_FOLLOW_PATH_BRANCH}"
 S = "${UNPACKDIR}/${BP}/qrb_follow_path_manager"
 
 ROS_BUILD_TYPE = "ament_cmake"

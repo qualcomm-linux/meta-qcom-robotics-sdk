@@ -90,8 +90,13 @@ do_install:append() {
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS} ${NON_ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_amr_service.git;protocol=https;branch=stable/1.0.4"
+QRB_AMR_BRANCH = "stable/1.0.4"
+QRB_AMR_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
+
 SRCREV = "5f7b966144252b604c3fb3f81472ab138b13c4a5"
+SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+
+SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_amr_service.git;protocol=https;branch=${QRB_AMR_BRANCH}"
 S         =  "${UNPACKDIR}/${BP}/qrb_ros_amr/"
 
 ROS_BUILD_TYPE = "ament_cmake"

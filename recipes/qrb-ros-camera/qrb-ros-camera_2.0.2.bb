@@ -72,4 +72,3 @@ FILES:${PN} += " \
     ${pkg_dest}${includedir} "
 
 EXTRA_OECMAKE:append = " -DBUILD_TESTING=ON"
-
