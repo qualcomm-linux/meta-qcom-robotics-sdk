@@ -8,12 +8,6 @@
 header:
   version: 14
 
-local_conf_header:
-  assimp-preference: |
-    PREFERRED_VERSION_assimp = "5.4.0"
-    PREFERRED_VERSION_realsense2-camera = "4.58.4-1"
-    PREFERRED_VERSION_librealsense2 = "2.58.4"
-
 distro: qcom-robotics-autonomy-distro
 
 target:
