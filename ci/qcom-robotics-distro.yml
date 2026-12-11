@@ -91,7 +91,7 @@ local_conf_header:
     PARALLEL_MAKE ?= "-j${THREAD_COUNT} -l${THREAD_COUNT}"
 
     '
-  meta_qcom_build_id: 'META_QCOM_BUILD_ID = "44845591147"
+  meta_qcom_build_id: 'META_QCOM_BUILD_ID = "47456414289"
 
     OS_RELEASE_FIELDS:append = " META_QCOM_BUILD_ID"
 
