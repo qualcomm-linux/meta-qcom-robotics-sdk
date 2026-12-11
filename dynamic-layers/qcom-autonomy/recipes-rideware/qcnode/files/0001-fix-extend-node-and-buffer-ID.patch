@@ -1,0 +1,100 @@
+From d067022fd68a787423313d9d5dcad9dd0f6883c0 Mon Sep 17 00:00:00 2001
+From: Peng Wang <penwang@qti.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:36:04 +0800
+Subject: [PATCH] fix: extend node and buffer ID
+
+Change-Id: Iecff83a1dc3535edfd80ddae46e74917bb10c878
+---
+ include/QC/Common/QCDefs.hpp       | 42 ++++++++++++++++++++++++++++++
+ source/Node/Base/QCNodeFactory.cpp | 15 +++++++++++
+ 2 files changed, 57 insertions(+)
+
+diff --git a/include/QC/Common/QCDefs.hpp b/include/QC/Common/QCDefs.hpp
+index 581bd24..33b6fdd 100644
+--- a/include/QC/Common/QCDefs.hpp
++++ b/include/QC/Common/QCDefs.hpp
+@@ -65,6 +65,21 @@ typedef enum QCNodeType
+     QC_NODE_TYPE_CUSTOM_2,
+     QC_NODE_TYPE_CUSTOM_3,
+     QC_NODE_TYPE_CUSTOM_4,
++    QC_NODE_TYPE_CUSTOM_5,
++    QC_NODE_TYPE_CUSTOM_6,
++    QC_NODE_TYPE_CUSTOM_7,
++    QC_NODE_TYPE_CUSTOM_8,
++    QC_NODE_TYPE_CUSTOM_9,
++    QC_NODE_TYPE_CUSTOM_10,
++    QC_NODE_TYPE_CUSTOM_11,
++    QC_NODE_TYPE_CUSTOM_12,
++    QC_NODE_TYPE_CUSTOM_13,
++    QC_NODE_TYPE_CUSTOM_14,
++    QC_NODE_TYPE_CUSTOM_15,
++    QC_NODE_TYPE_CUSTOM_16,
++    QC_NODE_TYPE_CUSTOM_17,
++    QC_NODE_TYPE_CUSTOM_18,
++    QC_NODE_TYPE_CUSTOM_19,
+     QC_NODE_TYPE_SIMNODE,
+     QC_NODE_TYPE_LAST,
+     QC_NODE_TYPE_MAX = UINT8_MAX
+@@ -82,6 +97,33 @@ typedef enum QCBufferType
+     QC_BUFFER_TYPE_CUSTOM_2,
+     QC_BUFFER_TYPE_CUSTOM_3,
+     QC_BUFFER_TYPE_CUSTOM_4,
++    QC_BUFFER_TYPE_CUSTOM_5,
++    QC_BUFFER_TYPE_CUSTOM_6,
++    QC_BUFFER_TYPE_CUSTOM_7,
++    QC_BUFFER_TYPE_CUSTOM_8,
++    QC_BUFFER_TYPE_CUSTOM_9,
++    QC_BUFFER_TYPE_CUSTOM_10,
++    QC_BUFFER_TYPE_CUSTOM_11,
++    QC_BUFFER_TYPE_CUSTOM_12,
++    QC_BUFFER_TYPE_CUSTOM_13,
++    QC_BUFFER_TYPE_CUSTOM_14,
++    QC_BUFFER_TYPE_CUSTOM_15,
++    QC_BUFFER_TYPE_CUSTOM_16,
++    QC_BUFFER_TYPE_CUSTOM_17,
++    QC_BUFFER_TYPE_CUSTOM_18,
++    QC_BUFFER_TYPE_CUSTOM_19,
++    QC_BUFFER_TYPE_CUSTOM_20,
++    QC_BUFFER_TYPE_CUSTOM_21,
++    QC_BUFFER_TYPE_CUSTOM_22,
++    QC_BUFFER_TYPE_CUSTOM_23,
++    QC_BUFFER_TYPE_CUSTOM_24,
++    QC_BUFFER_TYPE_CUSTOM_25,
++    QC_BUFFER_TYPE_CUSTOM_26,
++    QC_BUFFER_TYPE_CUSTOM_27,
++    QC_BUFFER_TYPE_CUSTOM_28,
++    QC_BUFFER_TYPE_CUSTOM_29,
++    QC_BUFFER_TYPE_CUSTOM_30,
++    QC_BUFFER_TYPE_CUSTOM_31,
+     QC_BUFFER_TYPE_LAST,
+     QC_BUFFER_TYPE_MAX = UINT8_MAX
+ } QCBufferType_e;
+diff --git a/source/Node/Base/QCNodeFactory.cpp b/source/Node/Base/QCNodeFactory.cpp
+index 5d732c8..253340b 100644
+--- a/source/Node/Base/QCNodeFactory.cpp
++++ b/source/Node/Base/QCNodeFactory.cpp
+@@ -135,6 +135,21 @@ QCStatus_e QCNodeFactory::GetSupportedNodeTypesJson( std::string &outJson )
+             { QC_NODE_TYPE_CUSTOM_2, "QC_NODE_TYPE_CUSTOM_2" },
+             { QC_NODE_TYPE_CUSTOM_3, "QC_NODE_TYPE_CUSTOM_3" },
+             { QC_NODE_TYPE_CUSTOM_4, "QC_NODE_TYPE_CUSTOM_4" },
++            { QC_NODE_TYPE_CUSTOM_5, "QC_NODE_TYPE_CUSTOM_5" },
++            { QC_NODE_TYPE_CUSTOM_6, "QC_NODE_TYPE_CUSTOM_6" },
++            { QC_NODE_TYPE_CUSTOM_7, "QC_NODE_TYPE_CUSTOM_7" },
++            { QC_NODE_TYPE_CUSTOM_8, "QC_NODE_TYPE_CUSTOM_8" },
++            { QC_NODE_TYPE_CUSTOM_9, "QC_NODE_TYPE_CUSTOM_9" },
++            { QC_NODE_TYPE_CUSTOM_10, "QC_NODE_TYPE_CUSTOM_10" },
++            { QC_NODE_TYPE_CUSTOM_11, "QC_NODE_TYPE_CUSTOM_11" },
++            { QC_NODE_TYPE_CUSTOM_12, "QC_NODE_TYPE_CUSTOM_12" },
++            { QC_NODE_TYPE_CUSTOM_13, "QC_NODE_TYPE_CUSTOM_13" },
++            { QC_NODE_TYPE_CUSTOM_14, "QC_NODE_TYPE_CUSTOM_14" },
++            { QC_NODE_TYPE_CUSTOM_15, "QC_NODE_TYPE_CUSTOM_15" },
++            { QC_NODE_TYPE_CUSTOM_16, "QC_NODE_TYPE_CUSTOM_16" },
++            { QC_NODE_TYPE_CUSTOM_17, "QC_NODE_TYPE_CUSTOM_17" },
++            { QC_NODE_TYPE_CUSTOM_18, "QC_NODE_TYPE_CUSTOM_18" },
++            { QC_NODE_TYPE_CUSTOM_19, "QC_NODE_TYPE_CUSTOM_19" },
+             { QC_NODE_TYPE_SIMNODE, "QC_NODE_TYPE_SIMNODE" },
+     };
+ 
+-- 
+2.34.1
+
