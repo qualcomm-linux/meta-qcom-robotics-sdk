@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=223037c4be0bfc6cf757035432adf983"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_adapter.git;protocol=https;branch=main"
 
-SRCREV = "${AUTOREV}"
+SRCREV = "55bc967a1aea9f2459cbc0b63f58b5a6fbf32bcb"
 
 OECMAKE_SOURCEPATH = "${S}/ipc_runtime"
 
