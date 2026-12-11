@@ -142,9 +142,6 @@ jobs:
           - machine: nord-rrd
             kernel:
                 type: rt-6.18-distro-kvm
-          - machine: nord-rrd
-            kernel:
-                type: 7.3-es
           - machine: nord-rrd-open-fw
             kernel:
                 type: 6.18
