@@ -132,6 +132,9 @@ jobs:
           - type: qcom-next
             dirname: "_linux-qcom-next"
             yamlfile: ":ci/linux-qcom-next.yml"
+          - type: 7.3-es
+            dirname: "_linux-qcom-7.3-es"
+            yamlfile: ":ci/linux-qcom-7.3-es.yml"
         exclude:
           - machine: nord-rrd
             kernel:
@@ -139,6 +142,9 @@ jobs:
           - machine: nord-rrd
             kernel:
                 type: rt-6.18-distro-kvm
+          - machine: nord-rrd
+            kernel:
+                type: 7.3-es
           - machine: nord-rrd-open-fw
             kernel:
                 type: 6.18
@@ -148,38 +154,21 @@ jobs:
           - machine: iq-8275-evk
             kernel:
                 type: qcom-next
+          - machine: iq-8275-evk
+            kernel:
+                type: 7.3-es
           - machine: iq-9075-evk
+            kernel:
+                type: qcom-next
+          - machine: iq-9075-evk
+            kernel:
+                type: 7.3-es
+          - machine: ventuno-q
             kernel:
                 type: qcom-next
           - machine: ventuno-q
             kernel:
-                type: qcom-next
-        include:
-          - machine: nord-rrd-open-fw
-            distro:
-              name: qcom-robotics-distro
-              yamlfile: 'ci/qcom-robotics-distro.yml'
-            target:
-              type: '_base'
-              name: qcom-robotics-image
-              yamlfile: 'ci/qcom-robotics-image.yml'
-            kernel:
-              type: 7.3-es
-              dirname: "_linux-qcom-7.3-es"
-              yamlfile: ":ci/linux-qcom-7.3-es.yml"
-
-          - machine: nord-rrd-open-fw
-            distro:
-              name: qcom-robotics-distro
-              yamlfile: 'ci/qcom-robotics-distro.yml'
-            target:
-              type: '_full'
-              name: qcom-robotics-proprietary-image
-              yamlfile: 'ci/qcom-robotics-proprietary-image.yml'
-            kernel:
-              type: 7.3-es
-              dirname: "_linux-qcom-7.3-es"
-              yamlfile: ":ci/linux-qcom-7.3-es.yml"
+                type: 7.3-es
 
     name: ${{ matrix.machine }}/${{ matrix.distro.name }}${{ matrix.target.type }}${{ matrix.kernel.dirname }}
     steps:
