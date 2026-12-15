@@ -54,7 +54,8 @@ QRB_TRANSPORT_BRANCH = "stable/1.3.0"
 QRB_TRANSPORT_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
 SRCREV = "72642db004e4cf58208c72733dd8da6d74339d58"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "3eebd0b0a7abbff80212898c5dd7b3096c222388"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_transport.git;protocol=https;branch=${QRB_TRANSPORT_BRANCH}"
+
 S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_transport_image_type"

@@ -16,6 +16,10 @@ BUILD_DEPENDS = " \
     tensorflow-lite \
 "
 
+BUILD_DEPENDS:remove:qcom-robotics-autonomy-distro = " \
+    tensorflow-lite \
+"
+
 ROS_BUILD_DEPENDS = " \
 "
 
@@ -28,8 +32,16 @@ ROS_EXPORT_DEPENDS = " \
 
 ROS_BUILDTOOL_EXPORT_DEPENDS = ""
 
+# QNN backend/system libs are dlopen()ed at runtime (backend_option path,
+# libQnnSystem.so by name), so qairt-sdk is only needed for headers at build
+# time. QNN may be provided by the image or deployed at runtime (e.g. /data).
 ROS_EXEC_DEPENDS = " \
     rclcpp \
+    qairt-sdk \
+    tensorflow-lite \
+"
+
+ROS_EXEC_DEPENDS:remove:qcom-robotics-autonomy-distro = " \
     qairt-sdk \
     tensorflow-lite \
 "
@@ -52,6 +64,12 @@ SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_nn_inference.git;protocol=h
            file://0002-feat-modify-TFLite-C-API.patch;striplevel=2 \
            file://0003-fix-stop-leaking-DSP-mappings-when-a-signal-arrives.patch;striplevel=1;patchdir=${UNPACKDIR}/${BPN}-${PV} \
 "
+
+SRC_URI:append:qcom-robotics-autonomy-distro = " \
+           file://0004-feat-drop-TFLite-QNN-delegate-inference-path.patch;striplevel=1;patchdir=${UNPACKDIR}/${BPN}-${PV} \
+           file://0005-fix-NUL-terminate-graph-name-copied-from-context-binary.patch;striplevel=1;patchdir=${UNPACKDIR}/${BPN}-${PV} \
+"
+
 SRCREV = "8fe767525171346fa00797c8eef1585746b299a9"
 S = "${UNPACKDIR}/${BPN}-${PV}/${ROS_CN}"
 

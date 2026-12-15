@@ -10,7 +10,7 @@ QRB_TENSOR_PROCESS_BRANCH = "stable/1.1.0"
 QRB_TENSOR_PROCESS_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
 SRCREV   = "6e5d64cda46e38a0b9536c1fe059b29ed97bd8b1"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "72fc19a876800d49d41aac680e2b6e336f063d82"
 
 SRC_URI  = "git://github.com/qualcomm-qrb-ros/qrb_ros_tensor_process.git;protocol=https;branch=${QRB_TENSOR_PROCESS_BRANCH}"
 S = "${UNPACKDIR}/${BPN}-${PV}/cv_tensor_process/yolo_v8_process/qrb_ros_yolo_process"

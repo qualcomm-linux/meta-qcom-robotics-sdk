@@ -11,7 +11,7 @@ SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_camera.git;protocol=https;b
 SRCREV = "5f88780ea9ef7c5df3d1c08899bdb89fbecbfab8"
 # Autonomy stack (sa8797-ride-sx): dev branch matching qrb-camera's plugin_discovery design.
 SRC_URI:qcom-robotics-autonomy-distro = "git://github.com/qualcomm-qrb-ros/qrb_ros_camera.git;protocol=https;branch=dev/robot-iq10;subpath=qrb_ros_camera"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "bfb0f83f9e4bcc950b89521e3516ac4380ff151b"
 S = "${UNPACKDIR}/qrb_ros_camera"
 
 # Dependencies

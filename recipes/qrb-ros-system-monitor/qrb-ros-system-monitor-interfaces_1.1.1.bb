@@ -49,7 +49,7 @@ QRB_SYS_MONITOR_BRANCH = "stable/1.1.1"
 QRB_SYS_MONITOR_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
 SRCREV = "33adf837390c8f29b56c244e4e0394f15e88d9a2"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "138d8f86197df1ef6af36ba5b952a3efbb580d8a"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_system_monitor.git;protocol=https;branch=${QRB_SYS_MONITOR_BRANCH}"
 S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_system_monitor_interfaces"

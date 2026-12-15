@@ -41,7 +41,7 @@ SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_robot_base.git;protocol=htt
 S = "${UNPACKDIR}/${BP}/qrb_ros_robot_base_urdf"
 
 SRCREV = "3b71c18c5a64d6b1e147501e1d7677f4ae62baa3"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "b25e8b75866b4a7c8884c936bde0aabbc0e795eb"
 
 FILES:${PN}:prepend = "${datadir}/*"
 

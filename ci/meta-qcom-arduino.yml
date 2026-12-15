@@ -18,4 +18,6 @@ local_conf_header:
 
     OS_RELEASE_FIELDS:append = "META_QCOM_ARDUINO_BUILD_ID"
 
+    BBMASK += ".*recipes-bbappends/recipe-kernel/linux/linux-qcom-es_7\.3\.bbappend$"
+
     '

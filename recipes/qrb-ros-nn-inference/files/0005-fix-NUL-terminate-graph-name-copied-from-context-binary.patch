@@ -1,0 +1,35 @@
+From 11cc84eb998d41ff61b6c6edb7a5f97dcc10380c Mon Sep 17 00:00:00 2001
+From: hangshen <hangshen@qti.qualcomm.com>
+Date: Tue, 24 Nov 2026 16:46:04 +0800
+Subject: [PATCH] fix: NUL-terminate graph name copied from context binary
+
+graph_name was malloc'd with strlen() bytes and memcpy'd without the
+terminating NUL, so graphRetrieve() received the name followed by heap
+garbage and failed with 'Failed to find graph <name>?? in the context'
+depending on heap contents.
+---
+ qrb_inference_manager/src/qnn_inference/qnn_inference.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/qrb_inference_manager/src/qnn_inference/qnn_inference.cpp b/qrb_inference_manager/src/qnn_inference/qnn_inference.cpp
+index 8cec642..27d48e1 100644
+--- a/qrb_inference_manager/src/qnn_inference/qnn_inference.cpp
++++ b/qrb_inference_manager/src/qnn_inference/qnn_inference.cpp
+@@ -427,12 +427,12 @@ StatusCode QnnInference::copy_graph_info(T graph_info_from_binary)
+     }
+ 
+     graph_info_dst->graph_name =
+-        (char *)malloc(sizeof(char) * strlen(graph_info_from_binary.graphName));
++        (char *)malloc(sizeof(char) * (strlen(graph_info_from_binary.graphName) + 1));
+     if (nullptr == graph_info_dst->graph_name) {
+       return StatusCode::FAILURE;
+     }
+     memcpy(graph_info_dst->graph_name, graph_info_from_binary.graphName,
+-        strlen(graph_info_from_binary.graphName));
++        strlen(graph_info_from_binary.graphName) + 1);
+ 
+     auto set_up_tensors_info = [](const Qnn_Tensor_t * src, const uint32_t cnt,
+                                    Qnn_Tensor_t *& dst) {
+-- 
+2.34.1
+

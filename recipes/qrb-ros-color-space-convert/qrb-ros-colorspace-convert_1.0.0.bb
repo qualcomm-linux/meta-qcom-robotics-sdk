@@ -54,7 +54,7 @@ QRB_COLORSPACE_BRANCH = "stable/1.0.0-opengles"
 QRB_COLORSPACE_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
 SRCREV = "e8af86baa9e55f0c196164bd5f0a574e134a0965"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "fea19c9c9716c72d13474a5322c1928b6bdbea90"
 
 SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_color_space_convert.git;protocol=https;branch=${QRB_COLORSPACE_BRANCH}"
 S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_colorspace_convert"

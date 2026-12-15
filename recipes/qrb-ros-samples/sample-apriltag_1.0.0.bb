@@ -24,6 +24,13 @@ ROS_EXEC_DEPENDS = " \
     apriltag-ros \
 "
 
+ROS_EXEC_DEPENDS:qcom-robotics-autonomy-distro = " \
+    image-proc \
+    rclcpp-components \
+    qrb-ros-colorspace-convert \
+    apriltag-ros \
+"
+
 ROS_TEST_DEPENDS = " \
     ament-lint-auto \
     ament-lint-common \

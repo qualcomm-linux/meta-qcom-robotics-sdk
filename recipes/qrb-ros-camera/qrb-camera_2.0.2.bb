@@ -64,7 +64,7 @@ SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_camera.git;protocol=https;b
 SRCREV = "5f88780ea9ef7c5df3d1c08899bdb89fbecbfab8"
 # Autonomy distro: the dev branch that carries the plugin_discovery backends.
 SRC_URI:qcom-robotics-autonomy-distro = "git://github.com/qualcomm-qrb-ros/qrb_ros_camera.git;protocol=https;branch=dev/robot-iq10;subpath=qrb_camera"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "bfb0f83f9e4bcc950b89521e3516ac4380ff151b"
 S = "${UNPACKDIR}/qrb_camera"
 
 ROS_BUILD_TYPE = "ament_cmake"
