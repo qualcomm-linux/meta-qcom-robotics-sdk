@@ -63,12 +63,11 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS} ${ROS_TEST_DEP
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
-SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=stable/0.1.7 \
-           file://0002-fix-test-add-mp4-extension-fallback-when-discoverer-fail-29.patch;striplevel=2 \
+SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_video.git;protocol=https;branch=stable/0.2.0 \
            "
-SRCREV = "4cf038f0dec6154ae464c904cf7e7f24b125be7b"
+SRCREV = "a493e1cb67d2375705a149d336de575e40b915ef"
 S = "${UNPACKDIR}/${BP}/qrb_ros_video"
-PV = "0.1.7"
+PV = "0.2.0"
 
 ROS_BUILD_TYPE = "ament_cmake"
 
