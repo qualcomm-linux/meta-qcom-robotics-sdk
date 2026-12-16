@@ -4,6 +4,6 @@ repos:
   meta-qcom:
     url: https://github.com/qualcomm-linux/meta-qcom
     branch: wrynose
-    commit: 88e1f92948d576411019aff3b5bb84b9fd4ddc2e
+    commit: cd41d5f3390c6f4ff15c03db69059d13f4a609d0
   meta-qcom-distro:
-    commit: 791ef7c9b814a03ca81239287870e1c93861dd89
+    commit: 0744c8ce7f01b262b5051e4b23936a364b1f5eb3
