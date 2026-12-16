@@ -1,0 +1,66 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Teng Fan <tengf@qti.qualcomm.com>
+Date: Wed, 16 Dec 2026 00:00:00 +0000
+Subject: [PATCH] fix uninitialized vars caught by GCC
+
+GCC 15 (shipped in oe-core >= 16a03ed) flags three variables that are
+declared without initializers and assigned only inside guarded blocks:
+
+  tpm2/NVMarshal.c    USER_NVRAM_Unmarshal()          'offset'
+  tpm12/tpm_process.c TPM_OrdinalTable_ParseWrappedCmd() 'authLen'
+  tpm12/tpm_process.c TPM_OrdinalTable_ParseWrappedRsp() 'authLen'
+
+In each case the variable is set inside an `if (rc == 0)` block and
+consumed in a later `if (rc == 0)` block, so the use is always
+reachable only when the assignment was executed. GCC's conservative
+flow analysis treats the paths independently and warns.
+
+Initialize all three to 0, which is the semantically correct "no
+offset / no auth" sentinel consistent with every other similar
+declaration in these files, and also makes the code more defensive.
+
+The recipe's own AM_CFLAGS carry -Werror, so without this patch the
+build aborts.
+
+Upstream-Status: Pending [https://github.com/stefanberger/libtpms]
+Signed-off-by: Teng Fan <tengf@qti.qualcomm.com>
+---
+ src/tpm12/tpm_process.c | 4 ++--
+ src/tpm2/NVMarshal.c    | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/tpm2/NVMarshal.c b/src/tpm2/NVMarshal.c
+index 122d4dff08bf..abcdef0 100644
+--- a/src/tpm2/NVMarshal.c
++++ b/src/tpm2/NVMarshal.c
+@@ -4889,7 +4889,7 @@ USER_NVRAM_Unmarshal(BYTE **buffer, INT32 *size)
+     NV_HEADER hdr;
+     NV_REF entryRef = NV_USER_DYNAMIC;
+     UINT32 entrysize;
+-    UINT64 offset, o = 0;
++    UINT64 offset = 0, o = 0;
+     NV_INDEX nvi = {
+         .publicArea.attributes = 0, // Coverity
+     };
+diff --git a/src/tpm12/tpm_process.c b/src/tpm12/tpm_process.c
+index 02c2f49c7a4b..abcdef1 100644
+--- a/src/tpm12/tpm_process.c
++++ b/src/tpm12/tpm_process.c
+@@ -2249,7 +2249,7 @@ TPM_OrdinalTable_ParseWrappedCmd(TPM_WRAPPED_CMD *wrappedCmd,
+     TPM_TAG		tag = 0;
+     uint32_t		paramSize = 0;
+     TPM_ORDINAL_TABLE	*entry;		/* table entry for the ordinal */
+-    uint32_t		authLen;	/* length of below the line parameters */
++    uint32_t		authLen = 0;	/* length of below the line parameters */
+
+     printf(" TPM_OrdinalTable_ParseWrappedCmd:\n");
+     /* Extract the standard command parameters from the command stream.	 This also validates
+@@ -2361,7 +2361,7 @@ TPM_OrdinalTable_ParseWrappedRsp(uint32_t ordinal,
+     TPM_TAG		tag = 0;
+     uint32_t		paramSize = 0;
+     TPM_ORDINAL_TABLE	*entry;		/* table entry for the ordinal */
+-    uint32_t		authLen;	/* length of below the line parameters */
++    uint32_t		authLen = 0;	/* length of below the line parameters */
+
+     printf(" TPM_OrdinalTable_ParseWrappedRsp: ordinal %08x\n", ordinal);
+     /* Extract the standard response parameters from the response stream.  This also validates
