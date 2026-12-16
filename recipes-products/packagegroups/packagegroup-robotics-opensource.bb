@@ -19,6 +19,7 @@ ROBOTICS_SDK_CORE = ""
 # Robotics SDK core components shared across platforms.
 ROBOTICS_SDK_CORE:qcom-robotics-autonomy-distro = " \
     plugin-discovery \
+    plugin-discovery-platform-config \
 "
 
 # If it is robotics feature, Please place all of them under this variable.

@@ -1,0 +1,46 @@
+From 3dd9138774dc11be92959d1469bc90811501d43c Mon Sep 17 00:00:00 2001
+From: zhengjia zhu <zhezhu@qti.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:18:12 +0800
+Subject: [PATCH] fix(launch): check multi-camera launch arguments by their
+ base name
+
+In a multi-camera launch (rs_multi_camera_launch.py), launch_setup() is
+called once per camera with param_name_suffix (e.g. '1', '2'), and the
+launch arguments carry that suffix (camera_name1, serial_no2, ...). The
+unsupported-parameter check compared the suffixed names against the
+supported parameter names, so every argument was reported as not
+supported, including those of the other cameras.
+
+Strip the suffix of the camera being set up before the check, and skip
+the arguments of the other cameras. A single-camera launch (empty
+suffix) is unchanged.
+
+Upstream-Status: Pending
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: zhengjia zhu <zhezhu@qti.qualcomm.com>
+---
+ launch/rs_launch.py | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/launch/rs_launch.py b/launch/rs_launch.py
+index 2df4c163..3f993571 100644
+--- a/launch/rs_launch.py
++++ b/launch/rs_launch.py
+@@ -121,8 +121,15 @@ def launch_setup(context, params, param_name_suffix=''):
+     
+     # Check for unsupported parameters in command line arguments
+     # Warn for any launch arguments not in supported_params
++    # In multi-camera launch, argument names carry a suffix (e.g. camera_name1);
++    # strip it before checking, and skip arguments belonging to other cameras.
+     for param_name in context.launch_configurations.keys():
+-        if param_name not in supported_params:
++        base_name = param_name
++        if param_name_suffix:
++            if not param_name.endswith(param_name_suffix):
++                continue
++            base_name = param_name[:-len(param_name_suffix)]
++        if base_name not in supported_params:
+             print(f"\033[33mWarning: Parameter '{param_name}' is not supported. Supported parameters are:\n{sorted(supported_params)}\033[0m")
+     
+     # Check for unsupported parameters in config file

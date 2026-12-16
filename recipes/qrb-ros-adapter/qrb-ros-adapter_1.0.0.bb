@@ -77,5 +77,5 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_adapter.git;protocol=https;branch=main"
-SRCREV = "${AUTOREV}"
+SRCREV = "55bc967a1aea9f2459cbc0b63f58b5a6fbf32bcb"
 S = "${UNPACKDIR}/${PN}-${PV}/ros_ipc_bridge"

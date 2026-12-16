@@ -8,11 +8,32 @@
 header:
   version: 14
 
-local_conf_header:
-  assimp-preference: |
-    PREFERRED_VERSION_assimp = "5.4.0"
-    PREFERRED_VERSION_realsense2-camera = "4.58.4-1"
-    PREFERRED_VERSION_librealsense2 = "2.58.4"
+repos:
+  meta-ros:
+    url: https://github.com/ros/meta-ros.git
+    branch: wrynose
+    commit: c671acf8a948e22a614a6d6d1dcf18bdf4113df5
+    layers:
+      meta-ros-common:
+      meta-ros2:
+      meta-ros2-jazzy:
+    patches:
+      qcom-fixes1:
+        repo: meta-qcom-robotics-sdk
+        path: patches/0001-jazzy-remove-outdated-bbappend-and-patches-of-stomp.patch
+      qcom-fixes2:
+        repo: meta-qcom-robotics-sdk
+        path: patches/0002-jazzy-update-libdir-of-ompl.patch
+      qcom-fixes3:
+        repo: meta-qcom-robotics-sdk
+        path: patches/0003-jazzy-move-some-nav2-and-moveit-packages-out-of-blac.patch
+      ament_cmake_py_fix:
+        repo: meta-qcom-robotics-sdk
+        path: patches/0001-ros2-ament_cmake-add-python-configurations-for-class.patch
+      remove-rosbag2-compressionn-zstd-bbappend:
+        repo: meta-qcom-robotics-sdk
+        path: patches/0001-fix-remove-bbappend-and-patch-for-rosbag2-compressio.patch
+
 
 distro: qcom-robotics-autonomy-distro
 

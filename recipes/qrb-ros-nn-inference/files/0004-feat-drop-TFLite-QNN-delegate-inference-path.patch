@@ -1,0 +1,314 @@
+From 660f2d270d145a307282e8a6fcfd51235418320f Mon Sep 17 00:00:00 2001
+From: hangshen <hangshen@qti.qualcomm.com>
+Date: Fri, 13 Nov 2026 09:55:30 +0800
+Subject: [PATCH] feat: drop TFLite QNN delegate inference path
+
+tensorflow-lite (meta-ai) is not part of the auto stack. Remove the
+QnnDelegateInference backend and its tensorflowlite_c / QnnTFLiteDelegate
+link so qrb_inference_manager builds against QNN only. .tflite models now
+throw at construction; .so / .bin models are unchanged.
+
+Upstream-Status: Inappropriate [auto stack without tensorflow-lite]
+---
+ qrb_inference_manager/CMakeLists.txt          |   2 -
+ .../qnn_delegate_inference.hpp                |  42 -----
+ qrb_inference_manager/package.xml             |   2 -
+ .../qnn_delegate_inference.cpp                | 170 ------------------
+ .../src/qrb_inference_manager.cpp             |  10 +-
+ 5 files changed, 5 insertions(+), 221 deletions(-)
+ delete mode 100644 qrb_inference_manager/include/qnn_delegate_inference/qnn_delegate_inference.hpp
+ delete mode 100644 qrb_inference_manager/src/qnn_delegate_inference/qnn_delegate_inference.cpp
+
+diff --git a/qrb_inference_manager/CMakeLists.txt b/qrb_inference_manager/CMakeLists.txt
+index d3046ea..9db3e47 100644
+--- a/qrb_inference_manager/CMakeLists.txt
++++ b/qrb_inference_manager/CMakeLists.txt
+@@ -20,11 +20,9 @@ set(SOURCES
+   src/qrb_inference_manager.cpp
+   src/qnn_inference/qnn_inference.cpp
+   src/qnn_inference/qnn_inference_impl.cpp
+-  src/qnn_delegate_inference/qnn_delegate_inference.cpp
+ )
+ 
+ ament_auto_add_library(qrb_inference_manager SHARED ${SOURCES})
+-target_link_libraries(qrb_inference_manager tensorflowlite_c QnnTFLiteDelegate)
+ 
+ set_target_properties(
+   qrb_inference_manager PROPERTIES
+diff --git a/qrb_inference_manager/include/qnn_delegate_inference/qnn_delegate_inference.hpp b/qrb_inference_manager/include/qnn_delegate_inference/qnn_delegate_inference.hpp
+deleted file mode 100644
+index de8e485..0000000
+--- a/qrb_inference_manager/include/qnn_delegate_inference/qnn_delegate_inference.hpp
++++ /dev/null
+@@ -1,42 +0,0 @@
+-// Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+-// SPDX-License-Identifier: BSD-3-Clause-Clear
+-
+-#ifndef QRB_INFERENCE_MANAGER_QNN_DELEGATE_INFERENCE_HPP_
+-#define QRB_INFERENCE_MANAGER_QNN_DELEGATE_INFERENCE_HPP_
+-
+-#include <tensorflow/lite/c/c_api.h>
+-#include <tensorflow/lite/c/c_api_experimental.h>
+-#include <tensorflow/lite/c/common.h>
+-
+-#include <string>
+-
+-#include "qrb_inference.hpp"
+-
+-namespace qrb::inference_mgr
+-{
+-
+-class QnnDelegateInference : public QrbInference
+-{
+-public:
+-  QnnDelegateInference(const std::string & model_path, const std::string & backend_option);
+-  ~QnnDelegateInference();
+-  StatusCode inference_init() override;
+-  StatusCode inference_graph_init() override;
+-  StatusCode inference_execute(const std::vector<uint8_t> & input_tensor_data) override;
+-  const std::vector<OutputTensor> get_output_tensors() override;
+-
+-private:
+-  const std::string model_path_;
+-  const std::string backend_option_ = "";
+-  std::vector<OutputTensor> output_tensor_;
+-
+-  TfLiteModel * model_ = nullptr;
+-  TfLiteInterpreterOptions * options_ = nullptr;
+-  TfLiteInterpreter * interpreter_ = nullptr;
+-  TfLiteDelegate * delegate_ = nullptr;
+-
+-  StatusCode register_qnn_delegate();
+-};
+-}  // namespace qrb::inference_mgr
+-
+-#endif
+diff --git a/qrb_inference_manager/package.xml b/qrb_inference_manager/package.xml
+index d6d2270..78ec906 100644
+--- a/qrb_inference_manager/package.xml
++++ b/qrb_inference_manager/package.xml
+@@ -9,8 +9,6 @@
+ 
+   <buildtool_depend>ament_cmake_auto</buildtool_depend>
+ 
+-  <depend>libtensorflow-lite-c-qcom1</depend>
+-  <depend>libtensorflow-lite-qcom-dev</depend>
+   <depend>libqnn-dev</depend>
+   <depend>libqnn1</depend>
+ 
+diff --git a/qrb_inference_manager/src/qnn_delegate_inference/qnn_delegate_inference.cpp b/qrb_inference_manager/src/qnn_delegate_inference/qnn_delegate_inference.cpp
+deleted file mode 100644
+index 87bfd07..0000000
+--- a/qrb_inference_manager/src/qnn_delegate_inference/qnn_delegate_inference.cpp
++++ /dev/null
+@@ -1,170 +0,0 @@
+-// Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+-// SPDX-License-Identifier: BSD-3-Clause-Clear
+-#include "qnn_delegate_inference/qnn_delegate_inference.hpp"
+-
+-#include <cstring>
+-
+-#include "TFLiteDelegate/QnnTFLiteDelegate.h"
+-
+-namespace qrb::inference_mgr
+-{
+-
+-QnnDelegateInference::QnnDelegateInference(const std::string & model_path,
+-    const std::string & backend_option)
+-  : model_path_(model_path)
+-  , backend_option_(backend_option){
+-
+-  };
+-
+-QnnDelegateInference::~QnnDelegateInference()
+-{
+-  if (this->interpreter_ != nullptr) {
+-    TfLiteInterpreterDelete(interpreter_);
+-  }
+-
+-  if (this->options_ != nullptr) {
+-    TfLiteInterpreterOptionsDelete(options_);
+-  }
+-
+-  if (this->model_ != nullptr) {
+-    TfLiteModelDelete(model_);
+-  }
+-
+-  if (this->delegate_ != nullptr) {
+-    TfLiteQnnDelegateDelete(this->delegate_);
+-  }
+-}
+-
+-StatusCode QnnDelegateInference::register_qnn_delegate()
+-{
+-  if (false == backend_option_.empty()) {
+-    TfLiteQnnDelegateOptions options = TfLiteQnnDelegateOptionsDefault();
+-    if (backend_option_ == "gpu") {
+-      options.backend_type = kGpuBackend;
+-      QRB_INFO("GPU delegate create successfully!");
+-    } else if (backend_option_ == "htp") {
+-      options.backend_type = kHtpBackend;
+-      QRB_INFO("HTP delegate create successfully!");
+-    } else if (backend_option_ == "dsp") {
+-      options.backend_type = kDspBackend;
+-      QRB_INFO("DSP delegate create successfully!");
+-    } else {
+-      QRB_ERROR("QNN Delegate type NOT support!");
+-      return StatusCode::FAILURE;
+-    }
+-
+-    this->delegate_ = TfLiteQnnDelegateCreate(&options);
+-    if (this->delegate_ == nullptr) {
+-      QRB_ERROR("Qnn Delegate create fail!");
+-      return StatusCode::FAILURE;
+-    }
+-    TfLiteInterpreterOptionsAddDelegate(options_, delegate_);
+-  }
+-
+-  return StatusCode::SUCCESS;
+-}
+-
+-StatusCode QnnDelegateInference::inference_init()
+-{
+-  model_ = TfLiteModelCreateFromFile(model_path_.c_str());
+-  if (model_ == nullptr) {
+-    QRB_ERROR("TFLite model create fail!");
+-    return StatusCode::FAILURE;
+-  }
+-
+-  options_ = TfLiteInterpreterOptionsCreate();
+-  if (this->register_qnn_delegate() == StatusCode::FAILURE) {
+-    return StatusCode::FAILURE;
+-  }
+-
+-  TfLiteInterpreterOptionsSetNumThreads(options_, 4);
+-  interpreter_ = TfLiteInterpreterCreate(model_, options_);
+-  if (interpreter_ == nullptr) {
+-    QRB_ERROR("TFLite interpreter create fail!");
+-    return StatusCode::FAILURE;
+-  }
+-
+-  TfLiteInterpreterAllocateTensors(interpreter_);
+-
+-  if (this->register_qnn_delegate() == StatusCode::FAILURE) {
+-    return StatusCode::FAILURE;
+-  }
+-
+-  return StatusCode::SUCCESS;
+-}
+-
+-StatusCode QnnDelegateInference::inference_graph_init()
+-{
+-  return StatusCode::SUCCESS;
+-}
+-
+-StatusCode QnnDelegateInference::inference_execute(const std::vector<uint8_t> & input_tensor_data)
+-{
+-  auto tflite_dtype_to_qrb_dtype = [](const TfLiteType & tflite_dtype) -> int32_t {
+-    switch (tflite_dtype) {
+-      case kTfLiteUInt8:
+-        return 0;
+-      case kTfLiteInt8:
+-        return 1;
+-      case kTfLiteFloat32:
+-        return 2;
+-      case kTfLiteFloat64:
+-        return 3;
+-      default:
+-        return -1;
+-    }
+-  };
+-
+-  TfLiteTensor * input_tensor = TfLiteInterpreterGetInputTensor(interpreter_, 0);
+-
+-  if (-1 == tflite_dtype_to_qrb_dtype(TfLiteTensorType(input_tensor))) {
+-    QRB_ERROR("The input data type of model is NOT supported");
+-    return StatusCode::FAILURE;
+-  }
+-
+-  if (input_tensor_data.size() != TfLiteTensorByteSize(input_tensor)) {
+-    QRB_ERROR("The size of input tensor should be ", TfLiteTensorByteSize(input_tensor),
+-        ", but receive ", input_tensor_data.size(), "byte");
+-    return StatusCode::FAILURE;
+-  }
+-
+-  TfLiteTensorCopyFromBuffer(
+-      input_tensor, input_tensor_data.data(), TfLiteTensorByteSize(input_tensor));
+-
+-  if (TfLiteStatus::kTfLiteOk != TfLiteInterpreterInvoke(interpreter_)) {
+-    QRB_ERROR("TFLite invoke fail!");
+-    return StatusCode::FAILURE;
+-  }
+-
+-  for (int32_t i = 0; i < TfLiteInterpreterGetOutputTensorCount(interpreter_); i++) {
+-    const TfLiteTensor * result_tensor = TfLiteInterpreterGetOutputTensor(interpreter_, i);
+-
+-    OutputTensor output_tensor;
+-    output_tensor.data_type = tflite_dtype_to_qrb_dtype(TfLiteTensorType(result_tensor));
+-    if (output_tensor.data_type == -1) {
+-      QRB_ERROR("The output data type of model is NOT supported");
+-      return StatusCode::FAILURE;
+-    }
+-
+-    output_tensor.output_tensor_name = TfLiteTensorName(result_tensor);
+-
+-    size_t out_bytes = TfLiteTensorByteSize(result_tensor);
+-    output_tensor.output_tensor_data = std::vector<uint8_t>(out_bytes);
+-    memcpy(output_tensor.output_tensor_data.data(), TfLiteTensorData(result_tensor), out_bytes);
+-
+-    for (int32_t j = 0; j < TfLiteTensorNumDims(result_tensor); j++) {
+-      output_tensor.output_tensor_shape.emplace_back(TfLiteTensorDim(result_tensor, j));
+-    }
+-
+-    this->output_tensor_.emplace_back(output_tensor);
+-  }
+-
+-  return StatusCode::SUCCESS;
+-}
+-
+-const std::vector<OutputTensor> QnnDelegateInference::get_output_tensors()
+-{
+-  return std::move(this->output_tensor_);
+-}
+-
+-}  // namespace qrb::inference_mgr
+diff --git a/qrb_inference_manager/src/qrb_inference_manager.cpp b/qrb_inference_manager/src/qrb_inference_manager.cpp
+index b5ee118..dec2d90 100644
+--- a/qrb_inference_manager/src/qrb_inference_manager.cpp
++++ b/qrb_inference_manager/src/qrb_inference_manager.cpp
+@@ -4,14 +4,13 @@
+ 
+ #include <stdexcept>
+ 
+-#include "qnn_delegate_inference/qnn_delegate_inference.hpp"
+ #include "qnn_inference/qnn_inference.hpp"
+ 
+ namespace qrb::inference_mgr
+ {
+ 
+ /**
+- * \brief initialize qrb_inference_ to QnnInference or QnnDelegateInference
++ * \brief initialize qrb_inference_ to QnnInference
+  * \param backend_option backend lib of QNN
+  * \param model_path path of model
+  * \throw std::logic_error, if param not meet requirement
+@@ -27,12 +26,13 @@ QrbInferenceManager::QrbInferenceManager(const std::string & model_path,
+     throw std::logic_error("ERROR: Model format NOT support!");
+   }
+ 
++  // TFLite (QNN delegate) path is not built: tensorflow-lite is not available.
+   if (is_tflite_model) {
+-    qrb_inference_ = std::make_unique<QnnDelegateInference>(model_path, backend_option);
+-  } else {
+-    qrb_inference_ = std::make_unique<QnnInference>(model_path, backend_option);
++    throw std::logic_error("ERROR: TFLite model NOT support in this build, use .so or .bin model!");
+   }
+ 
++  qrb_inference_ = std::make_unique<QnnInference>(model_path, backend_option);
++
+   if (qrb_inference_->inference_init() != StatusCode::SUCCESS) {
+     throw std::logic_error("ERROR: Inference init fail!");
+   }
+-- 
+2.34.1
+

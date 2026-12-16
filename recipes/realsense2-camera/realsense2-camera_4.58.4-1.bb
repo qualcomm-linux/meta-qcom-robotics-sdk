@@ -115,6 +115,7 @@ RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 # matches with: https://github.com/ros2-gbp/realsense-ros-release/archive/release/jazzy/realsense2_camera/4.57.7-1.tar.gz
 ROS_BRANCH ?= "branch=r/4.58.4"
 SRC_URI = "git://github.com/realsenseai/realsense-ros.git;${ROS_BRANCH};protocol=https;destsuffix=realsense-ros;rev=c8fac23cec47bb18544810f96bc1668edaec0d08"
+SRC_URI += "file://0001-fix-launch-check-multi-camera-launch-arguments-by-th.patch"
 S = "${UNPACKDIR}/realsense-ros/realsense2_camera"
 
 ROS_BUILD_TYPE = "ament_cmake"

@@ -45,7 +45,7 @@ QRB_FOLLOW_PATH_BRANCH = "stable/1.0.4"
 QRB_FOLLOW_PATH_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
 SRCREV = "f62e9f9a18a330240a4e2e5c9776f75861c9473b"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "8e1706dded3d1d475e1480ce0ab88298ba4842c5"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_follow_path_service.git;protocol=https;branch=${QRB_FOLLOW_PATH_BRANCH}"
 S = "${UNPACKDIR}/${BP}/qrb_follow_path_manager"

@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=7e50fb71aa022627cbbc82d17793a8c9"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_contracts.git;protocol=https;branch=main"
 
-SRCREV = "${AUTOREV}"
+SRCREV = "aaec5c23a73db4811a08fb1d981d243dfc97fe0f"
 
 OECMAKE_SOURCEPATH = "${S}/proto"
 

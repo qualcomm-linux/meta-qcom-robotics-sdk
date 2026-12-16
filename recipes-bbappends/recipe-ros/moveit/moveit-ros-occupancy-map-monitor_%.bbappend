@@ -1,5 +1,3 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
-
 # Fix QA Issue [buildpaths]: CMake export files contain TMPDIR references
 do_install:append() {
     # Clean up CMake export files to use relocatable paths

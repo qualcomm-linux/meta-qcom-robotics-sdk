@@ -1,5 +1,3 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
-
 do_install:append() {
     # Clean up CMake export files to use relocatable paths
     if [ -d ${D}${ros_prefix}/share/${ROS_BPN}/cmake ]; then

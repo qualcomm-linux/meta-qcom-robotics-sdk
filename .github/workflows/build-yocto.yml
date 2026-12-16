@@ -166,6 +166,10 @@ jobs:
           - machine: ventuno-q
             kernel:
                 type: 7.3-es
+          - machine: ventuno-q
+            kernel:
+                type: rt-6.18-distro-kvm
+
 
     name: ${{ matrix.machine }}/${{ matrix.distro.name }}${{ matrix.target.type }}${{ matrix.kernel.dirname }}
     steps:

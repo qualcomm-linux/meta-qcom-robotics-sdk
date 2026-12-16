@@ -46,7 +46,7 @@ QRB_IMU_BRANCH = "stable/1.3.0"
 QRB_IMU_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
 SRCREV = "f5341eb8eb015a7e46dc1300f5c34fc6c23bc1a7"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "b36ccbee02f1bafb1e112cb471a82a4e8716ae7f"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_imu.git;protocol=https;branch=${QRB_IMU_BRANCH}"
 S = "${UNPACKDIR}/${PN}-${PV}/qrb_sensor_client"

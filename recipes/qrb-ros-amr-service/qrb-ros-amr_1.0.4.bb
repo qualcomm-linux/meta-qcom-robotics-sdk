@@ -94,7 +94,7 @@ QRB_AMR_BRANCH = "stable/1.0.4"
 QRB_AMR_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
 SRCREV = "5f7b966144252b604c3fb3f81472ab138b13c4a5"
-SRCREV:qcom-robotics-autonomy-distro = "${AUTOREV}"
+SRCREV:qcom-robotics-autonomy-distro = "55293d2130f3be434a5d76fd0d1f90c8666da63b"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_amr_service.git;protocol=https;branch=${QRB_AMR_BRANCH}"
 S         =  "${UNPACKDIR}/${BP}/qrb_ros_amr/"
