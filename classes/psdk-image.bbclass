@@ -20,7 +20,7 @@
 #
 TOOLCHAIN_PATH = "${SDK_DEPLOY}"
 SDK_PN = "qirp-sdk"
-SDK_VERSION = "2.8.0"
+SDK_VERSION = "2.9.0"
 
 # Packagegroups whose runtime packages go into the SDK. The defaults keep the
 # per-image behaviour; an image may set its own list. Packages not ready on a
