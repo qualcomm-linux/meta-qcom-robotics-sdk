@@ -4,9 +4,9 @@ repos:
   meta-qcom:
     url: https://github.com/qualcomm-linux/meta-qcom
     branch: master
-    commit: d61cb7209329f125e1271f16e88795b75067f9eb
+    commit: 3a5b61ab6ff729f5c7b11a65ac4fffb80bee07f5
   meta-qcom-distro:
-    commit: 38bbea599006c03a0ed88990dba9ef8ec983722e
+    commit: 64cbe73b11236bfa4b69794536cd0da29e9f6603
   meta-qcom-arduino:
     url: https://github.com/qualcomm-linux/meta-qcom-arduino
     branch: main
@@ -14,7 +14,7 @@ repos:
     layers:
       .:
 local_conf_header:
-  os-release: 'META_QCOM_ARDUINO_BUILD_ID = "47414670851"
+  os-release: 'META_QCOM_ARDUINO_BUILD_ID = "49943531882"
 
     OS_RELEASE_FIELDS:append = "META_QCOM_ARDUINO_BUILD_ID"
 
