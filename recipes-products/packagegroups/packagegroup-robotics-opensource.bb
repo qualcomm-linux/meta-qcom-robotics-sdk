@@ -17,7 +17,7 @@ inherit rdepends-collector
 ROBOTICS_SDK_CORE = ""
 
 # Robotics SDK core components shared across platforms.
-ROBOTICS_SDK_CORE:qcom-robotics-autonomy-distro = " \
+ROBOTICS_SDK_CORE:append:qcom-robotics-autonomy-distro = " \
     plugin-discovery \
     plugin-discovery-platform-config \
 "
@@ -76,7 +76,7 @@ EXTERNAL_OPENSOURCE = " \
     nav2-bringup \
 "
 
-EXTERNAL_OPENSOURCE:qcom-robotics-autonomy-distro = " \
+EXTERNAL_OPENSOURCE:append:qcom-robotics-autonomy-distro = " \
     livox-ros-driver2 \
     ranger-ros2 \
     librealsense2 \
