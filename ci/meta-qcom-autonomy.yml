@@ -4,7 +4,7 @@ repos:
   meta-qcom:
     url: https://github.com/qualcomm-linux/meta-qcom
     branch: master
-    commit: f357e91083bc8bc73349cff7151c0732d9b442b8
+    commit: 5b2e66a0476e9d80f67d2e348225bbf3274a8c13
   meta-qcom-autonomy-distro:
     url: https://github.com/qualcomm-linux/meta-qcom-autonomy-distro
     branch: main
@@ -12,9 +12,9 @@ repos:
   meta-qcom-autonomy:
     url: https://github.com/qualcomm-linux/meta-qcom-autonomy
     branch: main
-    commit: b0b597ea6b44e743731266379097eebb4794102c
+    commit: 50a3cff8471a8c35e45857babe5e2bf865710bf0
 local_conf_header:
-  os-release: 'META_QCOM_AUTONOMY_BUILD_ID = "47724510202"
+  os-release: 'META_QCOM_AUTONOMY_BUILD_ID = "48684988183"
 
     OS_RELEASE_FIELDS:append = "META_QCOM_AUTONOMY_BUILD_ID"
 
