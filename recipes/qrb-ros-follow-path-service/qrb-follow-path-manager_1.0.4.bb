@@ -41,6 +41,14 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS} ${NON_ROS_EXEC_DEPENDS}"
 
+# Eigen 5.0 (pulled in by the meta-oe bump in this update) dropped the legacy
+# EIGEN3_INCLUDE_DIRS CMake variable that this package's CMakeLists still feeds to
+# include_directories(); its Eigen3Config.cmake now only exports the Eigen3::Eigen
+# target. The headers live under ${includedir}/eigen3, so supply the path
+# explicitly until the source migrates to the Eigen3::Eigen target (cf. the
+# simulation-sample-pick-and-place cmake-cleanup patch).
+EXTRA_OECMAKE += "-DEIGEN3_INCLUDE_DIRS=${STAGING_INCDIR}/eigen3"
+
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_follow_path_service.git;protocol=https;branch=stable/1.0.4"
 SRCREV = "f62e9f9a18a330240a4e2e5c9776f75861c9473b"
 S = "${UNPACKDIR}/${BP}/qrb_follow_path_manager"
