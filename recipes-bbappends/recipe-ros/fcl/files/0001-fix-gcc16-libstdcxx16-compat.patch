@@ -1,0 +1,97 @@
+From: Jiaxi Shi <jiaxshi@qti.qualcomm.com>
+Date: Tue, 22 Dec 2026 17:40:00 +0800
+Subject: [PATCH] Fix compatibility with GCC 16 / libstdc++ 16 / Eigen 5.x
+
+Upstream-Status: Pending
+Signed-off-by: Jiaxing Shi <jiaxshi@qti.qualcomm.com>
+
+Three issues when building against a modern toolchain:
+
+1. CMakeModules/CompilerSettings.cmake hard-codes -std=c++11 via
+   add_definitions() for GCC, Clang, AppleClang, Intel and XL.
+   Eigen 5.x requires at least C++14 and emits a hard #error when
+   compiled as C++11.  Remove the -std=c++11 token from all compilers;
+   the standard is now governed by CMAKE_CXX_STANDARD=14.
+
+2. convex-inl.h uses assert() without #include <cassert>.
+   GCC 16 / libstdc++ 16 no longer pulls it in transitively.
+
+3. taylor_model-inl.h has the same missing #include <cassert>.
+---
+ CMakeModules/CompilerSettings.cmake                      | 10 +++++-----
+ include/fcl/geometry/shape/convex-inl.h                 |  1 +
+ include/fcl/math/motion/taylor_model/taylor_model-inl.h |  1 +
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/CMakeModules/CompilerSettings.cmake b/CMakeModules/CompilerSettings.cmake
+index 96b9e1f7..645ca380 100644
+--- a/CMakeModules/CompilerSettings.cmake
++++ b/CMakeModules/CompilerSettings.cmake
+@@ -33,7 +33,7 @@
+
+ # GCC
+ if(CMAKE_COMPILER_IS_GNUCXX)
+-    add_definitions(-std=c++11 -W -Wall -Wextra -Wpedantic)
++    add_definitions(-W -Wall -Wextra -Wpedantic)
+     if(FCL_TREAT_WARNINGS_AS_ERRORS)
+         add_definitions(-Werror)
+     endif()
+@@ -41,7 +41,7 @@ endif()
+
+ # Clang
+ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+-    add_definitions(-std=c++11 -W -Wall -Wextra)
++    add_definitions(-W -Wall -Wextra)
+     if(FCL_TREAT_WARNINGS_AS_ERRORS)
+         add_definitions(-Werror)
+     endif()
+@@ -53,7 +53,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
+     if (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 6.1)
+         message(FATAL_ERROR "AppleClang version must be at least 6.1!")
+     endif()
+-    add_definitions(-std=c++11 -W -Wall -Wextra)
++    add_definitions(-W -Wall -Wextra)
+     if(FCL_TREAT_WARNINGS_AS_ERRORS)
+         add_definitions(-Werror)
+     endif()
+@@ -77,7 +77,7 @@ else()
+     set(IS_ICPC 0)
+ endif()
+ if(IS_ICPC)
+-    add_definitions(-std=c++11 -wd191 -wd411 -wd654 -wd1125 -wd1292 -wd1565 -wd1628 -wd2196)
++    add_definitions(-wd191 -wd411 -wd654 -wd1125 -wd1292 -wd1565 -wd1628 -wd2196)
+     set(CMAKE_AR "xiar" CACHE STRING "Intel archiver" FORCE)
+     set(CMAKE_CXX_FLAGS "-pthread" CACHE STRING "Default compile flags" FORCE)
+     set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG"
+@@ -97,7 +97,7 @@ else()
+     set(IS_XLC 0)
+ endif()
+ if(IS_XLC)
+-    add_definitions(-std=c++11 -qpic -q64 -qmaxmem=-1)
++    add_definitions(-qpic -q64 -qmaxmem=-1)
+     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -q64")
+     set(CMAKE_MODULE_LINKER_FLAGS "${CMAKE_MODULE_LINKER_FLAGS} -q64")
+ endif()
+diff --git a/include/fcl/geometry/shape/convex-inl.h b/include/fcl/geometry/shape/convex-inl.h
+index 10adc699..23e8d44e 100644
+--- a/include/fcl/geometry/shape/convex-inl.h
++++ b/include/fcl/geometry/shape/convex-inl.h
+@@ -42,6 +42,7 @@
+ #include <map>
+ #include <set>
+ #include <utility>
++#include <cassert>
+
+ #include "fcl/geometry/shape/convex.h"
+
+diff --git a/include/fcl/math/motion/taylor_model/taylor_model-inl.h b/include/fcl/math/motion/taylor_model/taylor_model-inl.h
+index 861f72d0..fd14b8e9 100644
+--- a/include/fcl/math/motion/taylor_model/taylor_model-inl.h
++++ b/include/fcl/math/motion/taylor_model/taylor_model-inl.h
+@@ -40,6 +40,7 @@
+
+ #ifndef FCL_CCD_TAYLOR_MODEL_INL_H
+ #define FCL_CCD_TAYLOR_MODEL_INL_H
++#include <cassert>
+
+ #include "fcl/math/motion/taylor_model/taylor_model.h"
