@@ -53,8 +53,8 @@ RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 QRB_COLORSPACE_BRANCH = "stable/1.0.0-opengles"
 QRB_COLORSPACE_BRANCH:qcom-robotics-autonomy-distro = "dev/robot-iq10"
 
-SRCREV = "e8af86baa9e55f0c196164bd5f0a574e134a0965"
-SRCREV:qcom-robotics-autonomy-distro = "fea19c9c9716c72d13474a5322c1928b6bdbea90"
+SRCREV = "a18e6afae5b5956d97d8d548ed84904482fa8b2b"
+SRCREV:qcom-robotics-autonomy-distro = "65384034804b21450859f2e0795e6bbbad2b361d"
 
 SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_color_space_convert.git;protocol=https;branch=${QRB_COLORSPACE_BRANCH}"
 S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_colorspace_convert"
