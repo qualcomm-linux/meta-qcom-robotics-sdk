@@ -5,7 +5,7 @@ ROS_BPN = "sample_resnet101"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_samples.git;protocol=https;branch=stable-sample_resnet101/1.0.1"
 
-SRCREV = "08aba6c417703a8906b039fc7e33183eb19688c1"
+SRCREV = "d26d5e23ba21cb55d644a8e681ecf8b7dff036b3"
 
 
 ROS_BUILD_DEPENDS = " \

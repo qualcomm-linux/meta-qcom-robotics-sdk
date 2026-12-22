@@ -4,7 +4,7 @@ ROS_CN = "sample_hrnet_pose_estimation"
 ROS_BPN = "sample_hrnet_pose_estimation"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_samples.git;protocol=https;branch=stable-sample_hrnet_pose_estimation/1.0.0"
-SRCREV = "c30b0c2f676d9ac94965c0bdcd7446a3531029dc"
+SRCREV = "9be04d9e8158699e0f7964655dba1d8bf4e8f286"
 
 ROS_BUILD_DEPENDS = " \
 "

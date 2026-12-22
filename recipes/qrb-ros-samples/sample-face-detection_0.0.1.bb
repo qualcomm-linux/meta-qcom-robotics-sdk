@@ -4,7 +4,7 @@ ROS_CN = "sample_face_detection"
 ROS_BPN = "sample_face_detection"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_samples.git;protocol=https;branch=stable-sample_face_detection/1.0.1"
-SRCREV = "0e05cb6042debdeb23dcdc09ed6d46a7cb8dafd7"
+SRCREV = "1bfe4a87162cab404924b99f0c8365e0c01ff4b3"
 
 ROS_BUILD_DEPENDS = " \
 "
