@@ -3,6 +3,5 @@
 header:
   version: 14
   includes:
-    - ci/meta-qcom-autonomy.yml
     - repo: meta-qcom-autonomy
       file: ci/gen5.yml

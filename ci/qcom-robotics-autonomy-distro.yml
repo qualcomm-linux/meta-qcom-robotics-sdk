@@ -8,8 +8,9 @@
 header:
   version: 14
   includes:
-  - ci/qcom-autonomy-distro.yml
-  - ci/qcom-robotics-distro.yml
+    # Loading the qcom-robotics-distro first.
+    - qcom-robotics-distro.yml
+    - qcom-autonomy-distro.yml
 
 distro: qcom-robotics-autonomy-distro
 

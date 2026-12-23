@@ -1,1 +1,1 @@
-DEPENDS:remove:qcom-robotics-autonomy-distro = "libglu"
+DEPENDS:remove:qcom-robotics-autonomy-distro = "libglu virtual/libgl"

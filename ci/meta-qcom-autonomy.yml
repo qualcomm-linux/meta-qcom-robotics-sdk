@@ -12,14 +12,23 @@
 header:
   version: 14
 repos:
+  meta-qcom:
+    url: https://github.com/qualcomm-linux/meta-qcom
+    path: layers/meta-qcom
+    branch: wrynose
+    commit: a580836673f3234b813182960f44d7ff02cc3100
+
   meta-qcom-autonomy:
-    url: git@github.com:qualcomm-linux/meta-qcom-autonomy.git
-    branch: devel
-    commit: 3ebfe555524ede9db0e72d75dff4657f9b715c9d
+    url: https://git.codelinaro.org/clo/le/meta-qcom-autonomy
+    tag: qli-2.2
+    branch: null
+    path: layers/meta-qcom-autonomy
   meta-qcom-autonomy-distro:
-    url: git@github.com:qualcomm-linux/meta-qcom-autonomy-distro.git
-    branch: wip/vissu-kumar/init
-    commit: 83070b85bc559d27e17852bfb047cb3bf5c8d605
+    url: https://git.codelinaro.org/clo/le/meta-qcom-autonomy-distro
+    path: layers/meta-qcom-autonomy-distro
+    tag: qli-2.2-rc1
+    branch: null
+
 local_conf_header:
   os-release: 'META_QCOM_AUTONOMY_BUILD_ID = "50419441558"
 

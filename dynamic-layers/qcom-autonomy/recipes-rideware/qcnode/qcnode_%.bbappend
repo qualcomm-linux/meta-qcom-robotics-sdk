@@ -84,3 +84,27 @@ EXTRA_OECMAKE += "\
 
 # Re-run configure when the injected hook or the node sources change.
 do_configure[file-checksums] += "${THISDIR}/files/qrb_qcnodes.cmake:True"
+
+# Build the QNN node of qcnode against the QNN SDK headers staged by qairt-sdk.
+# qcnode only builds it when QNN_SDK_ROOT is set, which it leaves empty.
+# libQCNode.so does not link any QNN library (the QNN backend and QnnSystem
+# libraries are loaded at runtime), so qairt-sdk is only a build-time
+# dependency and is not pulled into the image: the QNN SDK can be installed
+# by the image or deployed to the target at runtime.
+#   QCNODE_QNN = "0"    build qcnode without the QNN node
+QCNODE_QNN ?= "1"
+QCNODE_QNN_SDK = "${WORKDIR}/qnn-sdk"
+QNN_SDK_ROOT = "${@'${QCNODE_QNN_SDK}' if d.getVar('QCNODE_QNN') == '1' else ''}"
+DEPENDS += "${@'qairt-sdk' if d.getVar('QCNODE_QNN') == '1' else ''}"
+
+# Lay out the staged qairt-sdk headers the way qcnode's CMake expects a QNN
+# SDK root: include/QNN and examples/QNN/SampleApp/SampleApp/src.
+do_configure:prepend() {
+    if [ "${QCNODE_QNN}" = "1" ]; then
+        rm -rf ${QCNODE_QNN_SDK}
+        install -d ${QCNODE_QNN_SDK}/include ${QCNODE_QNN_SDK}/examples/QNN/SampleApp
+        ln -s ${STAGING_INCDIR}/QNN ${QCNODE_QNN_SDK}/include/QNN
+        ln -s ${STAGING_INCDIR}/qairt-sdk/examples/QNN/SampleApp/SampleApp \
+            ${QCNODE_QNN_SDK}/examples/QNN/SampleApp/SampleApp
+    fi
+}
