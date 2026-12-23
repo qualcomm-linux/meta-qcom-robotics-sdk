@@ -5,7 +5,7 @@ ROS_BPN = "sample_object_detection"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_samples.git;protocol=https;branch=stable-sample_object_detection/1.0.0"
 
-SRCREV = "ba967b141d5421a28568b4ddae6c52ab1a59fc55"
+SRCREV = "6ad6b2e58a76e827b06cfe2761bc0e5358b6c3e6"
 
 ROS_BUILD_DEPENDS = " \
 "
