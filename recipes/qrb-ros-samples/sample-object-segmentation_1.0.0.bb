@@ -5,7 +5,7 @@ ROS_BPN = "sample_object_segmentation"
 
 SRC_URI = "git://github.com/qualcomm-qrb-ros/qrb_ros_samples.git;protocol=https;branch=stable-sample_object_segmentation/1.0.0"
 
-SRCREV = "2f72384e52456819dd32e01530550bde97443e99"
+SRCREV = "358dcc5a8ab7bda0533c22ebb74e9d9ce493dd19"
 
 ROS_BUILD_DEPENDS = " \
 "
