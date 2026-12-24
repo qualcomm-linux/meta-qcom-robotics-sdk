@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/siemens/kas/master/kas/schema-kas.json
+
+# Build the Robotics SDK on top of meta-qcom-autonomy-extras (proprietary
+# autonomy components) for the Gen5 / IQ-10 autonomy stack.
+#
+# NOTE: For licensed users only. meta-qcom-autonomy-extras is hosted on
+# Qualcomm's licensed source portal (qpm-git / ChipCode) and requires valid
+# license credentials to fetch. It is NOT used by the public CI; users without
+# access should build with ci/meta-qcom-autonomy.yml instead.
+#
+# This fragment MUST be the last kas file on the command line so its revisions
+# win over the shared ci/meta-qcom.yml that other fragments keep re-including
+# (kas applies the last-listed value). For local builds:
+#   kas build meta-qcom-robotics-sdk/ci/gen5.yml:meta-qcom-robotics-sdk/ci/qcom-robotics-autonomy-distro.yml:meta-qcom-robotics-sdk/ci/meta-qcom-autonomy-extras.yml
+#
+header:
+  version: 14
+
+repos:
+  meta-qcom-autonomy-extras:
+    url: https://qpm-git.qualcomm.com/home2/git/component-revision-history/meta-qcom-autonomy-extras.git
+    path: layers/meta-qcom-autonomy-extras
+    branch: null
+    tag: v2.2.2
+
+  meta-qcom:
+    url: https://github.com/qualcomm-linux/meta-qcom
+    path: layers/meta-qcom
+    branch: wrynose
+    commit: a580836673f3234b813182960f44d7ff02cc3100
+
+  meta-qcom-autonomy:
+    url: https://git.codelinaro.org/clo/le/meta-qcom-autonomy
+    tag: qli-2.2
+    branch: null
+    path: layers/meta-qcom-autonomy
+
+  meta-qcom-autonomy-distro:
+    url: https://git.codelinaro.org/clo/le/meta-qcom-autonomy-distro
+    path: layers/meta-qcom-autonomy-distro
+    tag: qli-2.2-rc1
+    branch: null
