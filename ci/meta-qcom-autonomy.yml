@@ -28,10 +28,3 @@ repos:
     path: layers/meta-qcom-autonomy-distro
     tag: qli-2.2-rc1
     branch: null
-
-local_conf_header:
-  os-release: 'META_QCOM_AUTONOMY_BUILD_ID = "50419441558"
-
-    OS_RELEASE_FIELDS:append = "META_QCOM_AUTONOMY_BUILD_ID"
-
-    '

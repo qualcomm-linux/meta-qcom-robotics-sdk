@@ -21,7 +21,7 @@ repos:
     url: https://qpm-git.qualcomm.com/home2/git/component-revision-history/meta-qcom-autonomy-extras.git
     path: layers/meta-qcom-autonomy-extras
     branch: null
-    tag: v2.2.2
+    tag: qli-2.2.3
 
   meta-qcom:
     url: https://github.com/qualcomm-linux/meta-qcom
