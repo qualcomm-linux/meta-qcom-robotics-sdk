@@ -62,13 +62,15 @@ DEPENDS += "ugv-sdk"
 DEPENDS += "livox-sdk2"
 RDEPENDS:${PN} += "livox-sdk2"
 
-# MID-360 config of the Lidar node
-LIVOX_ROS_DRIVER2_CONFIG_REV = "21445540f0d100dc86a7e6df312dd70bbdb4afdf"
-SRC_URI += "https://raw.githubusercontent.com/Livox-SDK/livox_ros_driver2/${LIVOX_ROS_DRIVER2_CONFIG_REV}/config/MID360_config.json;name=livox-mid360-config;downloadfilename=livox_ros_driver2-${LIVOX_ROS_DRIVER2_CONFIG_REV}-MID360_config.json"
-SRC_URI[livox-mid360-config.sha256sum] = "6eba01156ce604a5a5aab8b102179d21ba0729aa4652cd9b0d2ad2a6afd7ca4d"
+# MID-360 config of the Lidar node. Shipped in files/ (copied unmodified from
+# Livox-SDK/livox_ros_driver2 @ 21445540f0d100dc86a7e6df312dd70bbdb4afdf,
+# config/MID360_config.json, MIT license) instead of fetched from
+# raw.githubusercontent.com, which is not reachable from every build host and
+# is not available on any of the source mirrors.
+SRC_URI += "file://MID360_config.json"
 
 do_install:append() {
-    install -D -m 0644 ${UNPACKDIR}/livox_ros_driver2-${LIVOX_ROS_DRIVER2_CONFIG_REV}-MID360_config.json \
+    install -D -m 0644 ${UNPACKDIR}/MID360_config.json \
         ${D}${sysconfdir}/livox/MID360_config.json
 }
 FILES:${PN} += "${sysconfdir}/livox/MID360_config.json"
