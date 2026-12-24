@@ -1,14 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/siemens/kas/master/kas/schema-kas.json
 
-# kas build meta-qcom-robotics-sdk/ci/gen5.yml:meta-qcom-robotics-sdk/ci/linux-qcom-7.3-es.yml:meta-qcom-robotics-sdk/ci/qcom-robotics-distro-iq10.yml
 header:
   version: 14
   includes:
-  - repo: meta-qcom-auto
-    file: ci/gen5.yml
-
-repos:
-  # Explicit path: otherwise the url-less meta-qcom-auto entry in
-  # meta-qcom-auto/ci/base.yml would resolve to this (robotics) repo.
-  meta-qcom-auto:
-    path: meta-qcom-auto
+    - repo: meta-qcom-autonomy
+      file: ci/gen5.yml

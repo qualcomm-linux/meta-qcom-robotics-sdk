@@ -9,24 +9,28 @@
 # machine nord-rrd-auto; for local builds, append it to the end of your
 # `kas build ...` chain.
 #
-# TODO(wrynose): the revisions below are carried over from the main branch and
-# point at master/main-branch commits. Update them to the wrynose-appropriate
-# meta-qcom / meta-qcom-autonomy / meta-qcom-autonomy-distro revisions before
-# adding nord-rrd-auto to the build matrix.
 header:
   version: 14
 repos:
   meta-qcom:
     url: https://github.com/qualcomm-linux/meta-qcom
+    path: layers/meta-qcom
     branch: wrynose
-  meta-qcom-autonomy-distro:
-    url: https://github.com/qualcomm-linux/meta-qcom-autonomy-distro
-    branch: wip/vissu-kumar/init
+    commit: a580836673f3234b813182960f44d7ff02cc3100
+
   meta-qcom-autonomy:
-    url: https://github.com/qualcomm-linux/meta-qcom-autonomy
-    branch: wip/vissu-kumar/init
+    url: https://git.codelinaro.org/clo/le/meta-qcom-autonomy
+    tag: qli-2.2
+    branch: null
+    path: layers/meta-qcom-autonomy
+  meta-qcom-autonomy-distro:
+    url: https://git.codelinaro.org/clo/le/meta-qcom-autonomy-distro
+    path: layers/meta-qcom-autonomy-distro
+    tag: qli-2.2-rc1
+    branch: null
+
 local_conf_header:
-  os-release: 'META_QCOM_AUTONOMY_BUILD_ID = ""
+  os-release: 'META_QCOM_AUTONOMY_BUILD_ID = "50419441558"
 
     OS_RELEASE_FIELDS:append = "META_QCOM_AUTONOMY_BUILD_ID"
 
