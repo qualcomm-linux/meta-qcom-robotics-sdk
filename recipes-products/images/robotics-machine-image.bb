@@ -43,3 +43,11 @@ QIRP_SDK_PACKAGEGROUPS = " \
 "
 
 ROOTFS_SYMLINK_PAIRS = "/usr/ros:/opt/ros"
+
+OVERRIDES .= ":pn-machine-image"
+do_qcomflash_post:prepend() {
+    pkg=$(readlink -f ${DEPLOY_DIR_IMAGE}/${IMAGE_LINK_NAME}.qcomflash)
+    sed -i -e 's|"machine-image-${MACHINE}.rootfs.ext4"|"${IMAGE_LINK_NAME}.ext4"|' \
+        -e 's|>machine-image-${MACHINE}.rootfs.ext4<|>${IMAGE_LINK_NAME}.ext4<|' \
+        $pkg/rawprogram*.xml $pkg/contents.xml
+}
