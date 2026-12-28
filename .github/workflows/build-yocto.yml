@@ -169,6 +169,19 @@ jobs:
           - machine: ventuno-q
             kernel:
                 type: rt-6.18-distro-kvm
+        include:
+        - machine: gen5
+          distro:
+            name: qcom-robotics-autonomy-distro
+            yamlfile: 'ci/qcom-robotics-autonomy-distro.yml'
+          target:
+            type: '_autonomy'
+            name: robotics-machine-image
+            yamlfile: 'ci/robotics-machine-image.yml'
+          kernel:
+            type: 7.3-es
+            dirname: '_linux-qcom-7.3-es'
+            yamlfile: ':ci/linux-qcom-7.3-es.yml'
 
 
     name: ${{ matrix.machine }}/${{ matrix.distro.name }}${{ matrix.target.type }}${{ matrix.kernel.dirname }}

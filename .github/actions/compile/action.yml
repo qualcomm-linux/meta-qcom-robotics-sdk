@@ -86,9 +86,9 @@ runs:
           ventuno-q)
             KAS_YAMLS="${KAS_YAMLS}:ci/meta-qcom-arduino.yml"
             ;;
-          # nord-rrd-auto)
-          #   KAS_YAMLS="${KAS_YAMLS}:ci/meta-qcom-autonomy.yml"
-          #   ;;
+          gen5)
+            KAS_YAMLS="${KAS_YAMLS}:ci/meta-qcom-autonomy.yml"
+            ;;
         esac
         echo "KAS_YAMLS=${KAS_YAMLS}" >> $GITHUB_ENV
       env:
