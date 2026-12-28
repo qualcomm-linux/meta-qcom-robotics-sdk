@@ -4,7 +4,7 @@ repos:
   meta-qcom:
     url: https://github.com/qualcomm-linux/meta-qcom
     branch: wrynose
-    commit: 325294a54f2669885e6004b757ed141ec223c8b7
+    commit: 2bfb07a76acb768bb0f9f89e1b97c7f38b758a47
   meta-qcom-distro:
     commit: 448b1a47672a5d9655455db81cc987a8b6c6cfb2
   meta-qcom-arduino:
@@ -14,7 +14,7 @@ repos:
     layers:
       .:
 local_conf_header:
-  os-release: 'META_QCOM_ARDUINO_BUILD_ID = "46323191464"
+  os-release: 'META_QCOM_ARDUINO_BUILD_ID = "51685875651"
 
     OS_RELEASE_FIELDS:append = "META_QCOM_ARDUINO_BUILD_ID"
 
