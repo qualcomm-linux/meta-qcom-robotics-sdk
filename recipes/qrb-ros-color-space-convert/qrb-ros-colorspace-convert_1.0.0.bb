@@ -47,6 +47,6 @@ DEPENDS += "${ROS_EXPORT_DEPENDS} ${ROS_BUILDTOOL_EXPORT_DEPENDS}"
 RDEPENDS:${PN} += "${ROS_EXEC_DEPENDS}"
 
 SRC_URI = "git://github.com/quic-qrb-ros/qrb_ros_color_space_convert.git;protocol=https;branch=stable/1.0.0-opengles"
-SRCREV = "e8af86baa9e55f0c196164bd5f0a574e134a0965"
+SRCREV = "a18e6afae5b5956d97d8d548ed84904482fa8b2b"
 S = "${UNPACKDIR}/${PN}-${PV}/qrb_ros_colorspace_convert"
 
